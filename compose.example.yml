@@ -1,0 +1,22 @@
+# Example for a fresh deployment. Do not reuse it over an existing QQ instance without a backup.
+services:
+  napcat:
+    image: ${NAPCAT_IMAGE:?set NAPCAT_IMAGE to the loaded image tag}
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      NAPCAT_UID: ${NAPCAT_UID:-1000}
+      NAPCAT_GID: ${NAPCAT_GID:-1000}
+    ports:
+      - "127.0.0.1:6099:6099"
+    volumes:
+      - napcat-config:/app/napcat/config
+      - qq-data:/app/.config/QQ
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+volumes:
+  napcat-config:
+  qq-data:

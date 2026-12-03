@@ -26,52 +26,33 @@ _Modern protocol-side framework implemented based on NTQQ._
 - **Stable and Reliable**
   - 持续稳定的开发与维护.
 
-## Quick Start
+## 快速开始
 
-此 fork 保留 NapCatQQ 源码。原上游 Releases 已下架；GitHub fork 不会复制 Release 附件。历史二进制来自 [XingYunStar 的 v4.18.42 归档](https://github.com/XingYunStar/NapCatQQ/releases/tag/v4.18.42)，不是此 fork 自行构建的新版。
+本仓库保留历史源码。旧上游的 Releases 和一键安装地址已失效；这里使用 [v4.18.42 归档](https://github.com/XingYunStar/NapCatQQ/releases/tag/v4.18.42) 的历史产物，不是新发布的官方版本。
 
-### Linux Shell：一条命令下载并校验
+- [完整使用指南](./docs/usage.md)：选版本、下载、云端常驻、更新回退和故障排查。
+- [下载脚本](./scripts/download-napcat.sh)：支持 Linux Shell、AMD64 / ARM64 Docker、Framework 和 Windows 包，下载后自动校验。
+- [Docker Compose 模板](./compose.example.yml)：保留 QQ 会话和配置，WebUI 默认仅本机访问。
+- [GitHub Actions](https://github.com/Lt2023/NapCatQQ/actions/workflows/fork-shell-build.yml)：构建 WebUI 和 Shell，不负责常驻。
 
-在装有 `curl` 和 `sha256sum` 的 Linux 机器运行。命令只下载并校验，不会安装软件、执行下载内容或修改现有 QQ 配置。
+### Linux 下载
 
 ```bash
-curl -fL --retry 2 -o NapCat.Shell.zip https://github.com/XingYunStar/NapCatQQ/releases/download/v4.18.42/NapCat.Shell.zip && printf '%s  %s\n' '02e5ff0f79916c1e04c81c1b4590056406fb4293f1f1300c955e71fd08b2829d' 'NapCat.Shell.zip' | sha256sum -c -
+curl -fL -o napcat-download.sh https://raw.githubusercontent.com/Lt2023/NapCatQQ/main/scripts/download-napcat.sh
+bash napcat-download.sh shell ./downloads
 ```
 
-Linux Shell 版仍需要与该版本兼容的 Linux QQ。查看[归档说明](https://github.com/XingYunStar/NapCatQQ/releases/tag/v4.18.42)再选择安装方式。依赖原上游 Releases 的旧一键脚本，不要仅替换脚本地址后继续使用。
+云服务器有 Docker 时，将 `shell` 换成 `docker`。脚本不需要 `sudo`，只下载并校验，不会安装或启动。Windows 用户可直接从归档选对应的包。
 
-### 云服务器常驻
+<details>
+<summary>原项目文档与社区（历史链接）</summary>
 
-- 已有实例优先保留原有配置和数据卷。新部署可在归档页按服务器架构选择 `amd64` 或 `arm64` 容器镜像，校验 SHA-256 后再 `docker load`。
-- 常驻进程由自己的服务器负责；为容器设置重启策略，持久化 QQ 会话和 NapCat 配置。WebUI 和 OneBot API 不直接开放到公网。不要把 QQ 数据、Token 或配置密钥放进公开仓库。
-- [GitHub Actions](https://docs.github.com/en/actions/reference/limits) 仅用于构建或测试，不用于挂 QQ 或常驻运行。历史版本不保证兼容当前 QQ 服务；长期稳定运行优先考虑官方机器人接口。
+- 文档：[GitHub Pages](https://napneko.github.io/) · [Cloudflare Pages](https://napneko.pages.dev/) · [备用文档](https://doc.napneko.icu/) · [备用镜像](https://napcat.napneko.icu/) · [原项目网站](https://napcat.top/)
+- 社区：[QQ 群 4](https://qm.qq.com/q/E4nfkGD6oK) · [QQ 群 3](https://qm.qq.com/q/XyiyGPqa42) · [QQ 群 2](https://qm.qq.com/q/gq18RH7o7S) · [QQ 群 1](https://qm.qq.com/q/VwpnklcXqo) · [Telegram](https://t.me/napcatqq)
 
-**首次使用**请务必查看如下文档看使用教程
+历史链接或群可能不可用，原社区不对这个 fork 提供支持。若历史版本不再兼容 QQ，请按官方登录和账号安全流程处理。
 
-> 项目非盈利，涉及 对接问题/基础问题/下层框架问题 请自行搜索解决，本项目社区不提供此类解答。
-
-## Link
-
-| Docs | [![Github.IO](https://img.shields.io/badge/docs%20on-Github.IO-orange)](https://napneko.github.io/) | [![Cloudflare.Worker](https://img.shields.io/badge/docs%20on-Cloudflare.Worker-black)](https://doc.napneko.icu/) | [![Cloudflare.HKServer](https://img.shields.io/badge/docs%20on-Cloudflare.HKServer-informational)](https://napcat.napneko.icu/) |
-|:-:|:-:|:-:|:-:|
-
-| Docs | [![Cloudflare.Pages](https://img.shields.io/badge/docs%20on-Cloudflare.Pages-blue)](https://napneko.pages.dev/) | [![Server.Other](https://img.shields.io/badge/docs%20on-Server.Other-green)](https://napcat.top/) | [![NapCat.Top](https://img.shields.io/badge/docs%20on-NapCat.Top-red)](https://napcat.top/) |
-|:-:|:-:|:-:|:-:|
-
-| QQ Group | [![NapCat Family Group 4](https://img.shields.io/badge/NapCat%20Family%20Group%204-Join-blue)](https://qm.qq.com/q/E4nfkGD6oK) | [![NapCat Family Group 3](https://img.shields.io/badge/NapCat%20Family%20Group%203-Join-blue)](https://qm.qq.com/q/XyiyGPqa42) | [![NapCat Family Group 2](https://img.shields.io/badge/NapCat%20Family%20Group%202-Join-blue)](https://qm.qq.com/q/gq18RH7o7S) | [![NapCat Family Group 1](https://img.shields.io/badge/NapCat%20Family%20Group%201-Join-blue)](https://qm.qq.com/q/VwpnklcXqo) |
-|:-:|:-:|:-:|:-:|:-:|
-
-| Telegram | [![Telegram](https://img.shields.io/badge/Telegram-napcatqq-blue)](https://t.me/napcatqq) |
-|:-:|:-:|
-
-| DeepWiki | [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/NapNeko/NapCatQQ) |
-|:-:|:-:|
-
-> QQ群因为特殊原因需要入群密钥，请在webui关于页面获取，仅最新的100个版本以内有效。
-
-社区相关日后会进一步加强审核，并严格限制一定时间的入群人数，请具备一定编程基础和问题解决能力再申请入群。
-
-[困困猫猫的高中](https://qm.qq.com/q/14aUVclRUA)
+</details>
 
 ## Thanks
 
