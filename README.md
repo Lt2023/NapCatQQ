@@ -1,13 +1,12 @@
-<img src="https://napneko.github.io/assets/newnewlogo.png" width = "305" height = "411" alt="NapCat" align=right />
-<div align="center">
-
 # NapCat
+
+<p align="center">
+  <img src="./logo.png" width="160" alt="NapCat project logo">
+</p>
 
 _Modern protocol-side framework implemented based on NTQQ._
 
 > 云起兮风生，心向远方兮路未曾至.
-
-</div>
 
 ---
 
