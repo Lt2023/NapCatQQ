@@ -1,0 +1,29 @@
+name: Build NapCat Shell
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - docs/repair-napcat-quick-start
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install pinned pnpm and workspace dependencies
+        run: |
+          npm install --global pnpm@10.11.0
+          pnpm install --frozen-lockfile
+      - name: Build WebUI
+        run: pnpm build:webui
+      - name: Build Shell
+        run: pnpm build:shell
+      - name: Check output
+        run: test -d packages/napcat-shell/dist

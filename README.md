@@ -29,7 +29,23 @@ _Modern protocol-side framework implemented based on NTQQ._
 
 ## Quick Start
 
-可前往 [Release](https://github.com/NapNeko/NapCatQQ/releases/) 页面下载最新版本
+此 fork 保留 NapCatQQ 源码。原上游 Releases 已下架；GitHub fork 不会复制 Release 附件。历史二进制来自 [XingYunStar 的 v4.18.42 归档](https://github.com/XingYunStar/NapCatQQ/releases/tag/v4.18.42)，不是此 fork 自行构建的新版。
+
+### Linux Shell：一条命令下载并校验
+
+在装有 `curl` 和 `sha256sum` 的 Linux 机器运行。命令只下载并校验，不会安装软件、执行下载内容或修改现有 QQ 配置。
+
+```bash
+curl -fL --retry 2 -o NapCat.Shell.zip https://github.com/XingYunStar/NapCatQQ/releases/download/v4.18.42/NapCat.Shell.zip && printf '%s  %s\n' '02e5ff0f79916c1e04c81c1b4590056406fb4293f1f1300c955e71fd08b2829d' 'NapCat.Shell.zip' | sha256sum -c -
+```
+
+Linux Shell 版仍需要与该版本兼容的 Linux QQ。查看[归档说明](https://github.com/XingYunStar/NapCatQQ/releases/tag/v4.18.42)再选择安装方式。依赖原上游 Releases 的旧一键脚本，不要仅替换脚本地址后继续使用。
+
+### 云服务器常驻
+
+- 已有实例优先保留原有配置和数据卷。新部署可在归档页按服务器架构选择 `amd64` 或 `arm64` 容器镜像，校验 SHA-256 后再 `docker load`。
+- 常驻进程由自己的服务器负责；为容器设置重启策略，持久化 QQ 会话和 NapCat 配置。WebUI 和 OneBot API 不直接开放到公网。不要把 QQ 数据、Token 或配置密钥放进公开仓库。
+- [GitHub Actions](https://docs.github.com/en/actions/reference/limits) 仅用于构建或测试，不用于挂 QQ 或常驻运行。历史版本不保证兼容当前 QQ 服务；长期稳定运行优先考虑官方机器人接口。
 
 **首次使用**请务必查看如下文档看使用教程
 
